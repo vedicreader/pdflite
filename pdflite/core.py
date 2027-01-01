@@ -4,19 +4,19 @@
 __all__ = ['pdf_doc', 'clean_md', 'orphan_vals', 'scrambled_layout', 'needs_ocr', 'thin_text', 'fix_layout', 'ocr_parse',
            'oxide_parse', 'pdf_md', 'pdf_pages']
 
-# %% ../nbs/00_core.ipynb #1ede4332ce3b
+# %% #1ede4332ce3b
 import re
 from pathlib import Path
 from fastcore.all import L, fdelegates
 from pdf_oxide import PdfDocument
 
-# %% ../nbs/00_core.ipynb #4620d94de4dd
+# %% #4620d94de4dd
 def pdf_doc(pdf:str|Path|bytes|PdfDocument) -> PdfDocument:
     "Return a `PdfDocument` from a path, PDF bytes, or a document you already have."
     if isinstance(pdf, PdfDocument): return pdf
     return PdfDocument.from_bytes(pdf) if isinstance(pdf, bytes) else PdfDocument(str(pdf))
 
-# %% ../nbs/00_core.ipynb #79509bed4730
+# %% #79509bed4730
 _CHROME = re.compile(r'Press enter or click to view [^\n]+\n?', re.I)
 
 def clean_md(md:str,                       # markdown from a PDF page
@@ -31,7 +31,7 @@ def clean_md(md:str,                       # markdown from a PDF page
         md = re.sub(r' {2,}', ' ', md)
     return re.sub(r'\n{3,}', '\n\n', md)
 
-# %% ../nbs/00_core.ipynb #1eec80429e1e
+# %% #1eec80429e1e
 _ORPHAN = re.compile(r'^[\$\-\s]*[\d,]+\.\d{2}\s*$', flags=re.M)
 
 def orphan_vals(md:str) -> int:
@@ -61,7 +61,7 @@ def fix_layout(pdf:PdfDocument,             # the document the page came from
     txt = clean_md(pdf.to_plain_text(page, preserve_layout), preserve_layout)
     return txt if txt.strip() and orphan_vals(txt) < orphan_vals(md) else md
 
-# %% ../nbs/00_core.ipynb #d8c52185113a
+# %% #d8c52185113a
 def ocr_parse(pdf:str|Path|bytes|PdfDocument,   # the document to scan
               dpi:int=300,                      # 150 is readable, 300 is good
               extract_links:bool=True,

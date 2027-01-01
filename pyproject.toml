@@ -28,11 +28,9 @@ dependencies = [
 Repository = "https://github.com/vedicreader/pdflite"
 Documentation = "https://vedicreader.github.io/pdflite/"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 pdflite = "pdflite._modidx:d"
-
-[tool.nbdev]
-
 [tool.hatch.build.targets.wheel]
 packages = ["pdflite"]
 
@@ -42,8 +40,17 @@ include = ["/pdflite", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "pdflite/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "pdflite"
+site-url = "https://vedicreader.github.io/pdflite"
+description = "PDF to markdown: layout repair, OCR fallback, and images on disk"
+open-graph = true
+twitter-card = true
+toc = true
 [project.optional-dependencies]
-dev = ["ipykernel>=7.3.0", "nbdev>=3.3.4", "notebook>=7.6.1", "liteparse>=2.6.0"]
+dev = ["ipykernel>=7.3.0", "fastship>=0.1.56; python_version >= '3.11'", "notebook>=7.6.1", "liteparse>=2.6.0"]
 
 [dependency-groups]
 dev = ["pdflite[dev]"]
